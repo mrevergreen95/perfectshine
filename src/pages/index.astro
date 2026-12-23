@@ -120,7 +120,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
   </section>
 
   {/* SPECIALISATIES */}
-  <section class="py-24 lg:py-28 bg-white">
+  <section class="py-24 lg:py-28 bg-white dark:bg-[#0b1220]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
@@ -132,8 +132,8 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
       </div>
       <div class="flex flex-wrap justify-center gap-8">
         {specializations.map((spec) => (
-          <a href={`/diensten/${spec.slug}`} class="group flex flex-col w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-[380px] bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:border-brand-primary/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left no-underline">
-            <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+          <a href={`/diensten/${spec.slug}`} class="group flex flex-col w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-[380px] bg-white dark:bg-[#0e1930] rounded-2xl border border-gray-100 dark:border-white/10 overflow-hidden shadow-sm hover:border-brand-primary/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left no-underline">
+            <div class="relative h-48 w-full overflow-hidden bg-gray-100 dark:bg-[#12203a]">
               <img src={spec.image} alt={spec.imageAlt} width="640" height="384" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
             </div>
@@ -152,7 +152,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
   </section>
 
   {/* DIENSTEN (CATEGORIEËN) */}
-  <section id="alle-diensten" class="py-24 lg:py-28 bg-[#f8fafc]">
+  <section id="alle-diensten" class="py-24 lg:py-28 bg-[#f8fafc] dark:bg-[#0e1930]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
@@ -168,7 +168,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
             type="button"
             data-filter={cat.slug}
             aria-pressed={idx === 0 ? 'true' : 'false'}
-            class="diensten-pill group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 bg-white text-gray-600 border-slate-200 hover:border-brand-primary hover:text-brand-primary aria-pressed:bg-brand-dark aria-pressed:text-white aria-pressed:border-brand-dark aria-pressed:shadow-md"
+            class="diensten-pill group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 bg-white dark:bg-[#12203a] text-gray-600 dark:text-gray-300 border-slate-200 dark:border-white/10 hover:border-brand-primary hover:text-brand-primary dark:hover:text-[#7fb0e8] aria-pressed:bg-brand-dark aria-pressed:text-white aria-pressed:border-brand-dark aria-pressed:shadow-md"
           >
             <Icon name={cat.icon} class="w-4 h-4" />
             {cat.name}
@@ -179,7 +179,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           type="button"
           data-filter="all"
           aria-pressed="false"
-          class="diensten-pill group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 bg-white text-gray-600 border-slate-200 hover:border-brand-primary hover:text-brand-primary aria-pressed:bg-brand-dark aria-pressed:text-white aria-pressed:border-brand-dark aria-pressed:shadow-md"
+          class="diensten-pill group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 bg-white dark:bg-[#12203a] text-gray-600 dark:text-gray-300 border-slate-200 dark:border-white/10 hover:border-brand-primary hover:text-brand-primary dark:hover:text-[#7fb0e8] aria-pressed:bg-brand-dark aria-pressed:text-white aria-pressed:border-brand-dark aria-pressed:shadow-md"
         >
           Alle diensten
           <span class="text-[11px] px-2 py-0.5 rounded-full transition-colors bg-slate-100 text-gray-500 group-aria-pressed:bg-white/15 group-aria-pressed:text-white">{services.length}</span>
@@ -192,7 +192,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
             <a
               href={`/diensten/${s.slug}`}
               data-category={s.category}
-              class={`diensten-card group flex items-center gap-4 p-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:border-brand-primary hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 no-underline${s.category === initialCategory.slug ? '' : ' hidden'}`}
+              class={`diensten-card group flex items-center gap-4 p-5 bg-white dark:bg-[#12203a] rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm hover:border-brand-primary hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 no-underline${s.category === initialCategory.slug ? '' : ' hidden'}`}
             >
               <span class="w-12 h-12 rounded-xl bg-brand-tint text-brand-primary group-hover:bg-brand-primary group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                 <Icon name={s.icon} class="w-5 h-5" />
@@ -212,7 +212,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
   </section>
 
   {/* WERKGEBIED */}
-  <section id="werkgebied" class="py-24 lg:py-28 bg-white">
+  <section id="werkgebied" class="py-24 lg:py-28 bg-white dark:bg-[#0b1220]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
@@ -279,7 +279,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
         <div class="lg:col-span-7">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 content-start">
             {locations.map((loc) => (
-              <a href={`/locaties/${loc.slug}`} data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#f8fafc] rounded-xl border border-gray-100 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark transition-all duration-200 no-underline">
+              <a href={`/locaties/${loc.slug}`} data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#f8fafc] dark:bg-[#0e1930] rounded-xl border border-gray-100 dark:border-white/10 hover:border-brand-primary hover:bg-brand-tint/50 dark:hover:bg-brand-tint/20 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark transition-all duration-200 no-underline">
                 <span class="w-8 h-8 rounded-lg bg-white group-hover:bg-brand-primary text-brand-primary group-hover:text-white shadow-2xs flex items-center justify-center shrink-0 transition-colors">
                   <Icon name="mapPin" class="w-4 h-4" />
                 </span>
@@ -323,7 +323,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
   </section>
 
   {/* BLOG */}
-  <section class="py-24 lg:py-28 bg-white">
+  <section class="py-24 lg:py-28 bg-white dark:bg-[#0b1220]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-14 text-center">
         <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
@@ -342,9 +342,9 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           <div class="group flex flex-col bg-[#f8fafc] rounded-2xl border border-gray-100 overflow-hidden animate-pulse">
             <div class="aspect-video bg-gray-200"></div>
             <div class="p-6 flex-1 flex flex-col gap-3">
-              <div class="h-4 w-20 bg-gray-200 rounded-full"></div>
-              <div class="h-5 w-3/4 bg-gray-200 rounded"></div>
-              <div class="h-4 w-full bg-gray-100 rounded"></div>
+              <div class="h-4 w-20 bg-gray-200 dark:bg-white/10 rounded-full"></div>
+              <div class="h-5 w-3/4 bg-gray-200 dark:bg-white/10 rounded"></div>
+              <div class="h-4 w-full bg-gray-100 dark:bg-white/5 rounded"></div>
             </div>
           </div>
         ))}
@@ -461,12 +461,12 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
       if (!Array.isArray(posts) || posts.length === 0) return;
       const fmt = (iso: string) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
       grid.innerHTML = posts.slice(0, 3).map((p: any) => `
-        <a href="/blog/${p.slug}" class="group flex flex-col bg-[#f8fafc] rounded-2xl border border-gray-100 overflow-hidden hover:border-brand-primary hover:shadow-xl hover:-translate-y-1 transition-all duration-300 no-underline">
+        <a href="/blog/${p.slug}" class="group flex flex-col bg-[#f8fafc] dark:bg-[#0e1930] rounded-2xl border border-gray-100 dark:border-white/10 overflow-hidden hover:border-brand-primary hover:shadow-xl hover:-translate-y-1 transition-all duration-300 no-underline">
 
           <div class="p-6 flex-1 flex flex-col">
-            <span class="inline-flex self-start items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 bg-brand-tint text-brand-primary-dark">${p.category}</span>
+            <span class="inline-flex self-start items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 bg-brand-tint dark:bg-brand-tint/30 text-brand-primary-dark dark:text-[#7fb0e8]">${p.category}</span>
             <h3 class="font-extrabold text-lg mb-2.5 text-text-dark group-hover:text-brand-primary transition-colors">${p.title}</h3>
-            <p class="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">${p.description}</p>
+            <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">${p.description}</p>
             <span class="flex items-center justify-between text-sm">
               <span class="text-gray-400 font-medium">${fmt(p.pubDate)}</span>
               <span class="font-bold text-brand-primary">Lees meer →</span>

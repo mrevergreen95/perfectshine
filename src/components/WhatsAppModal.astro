@@ -4,12 +4,12 @@ import '@/styles/globals.css';
 ---
 
 <div id="wa-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index: 10000; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
-  <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 relative">
+  <div class="bg-white dark:bg-[#0e1930] rounded-2xl shadow-2xl max-w-sm w-full p-6 relative">
     <button type="button" id="wa-modal-close" class="absolute top-3 right-3 p-1.5 text-gray-400 hover:text-gray-700 transition-colors" aria-label="Sluiten">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <h3 class="font-extrabold text-lg text-text-dark pr-6">💬 Direct WhatsApp contact met de specialist</h3>
-    <p class="text-sm text-gray-500 mt-1 mb-5">Vul uw naam en 06-nummer in, dan opent WhatsApp direct.</p>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-5">Vul uw naam en 06-nummer in, dan opent WhatsApp direct.</p>
     <form id="wa-modal-form">
       <div class="lf-field">
         <input placeholder=" " class="lf-input" type="text" id="wa-naam" name="wa_naam" autocomplete="name" required autofocus />
