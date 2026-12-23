@@ -2,23 +2,23 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-brand-primary: #1e6fd9;
-  --color-brand-primary-dark: #1558b0;
-  --color-brand-dark: #0b2239;
-  --color-brand-tint: #e7f1fc;
-  --color-text-dark: #0f172a;
-  --color-text-muted: #64748b;
+  --color-brand-primary: #d4a017;
+  --color-brand-primary-dark: #a87c0a;
+  --color-brand-dark: #12141a;
+  --color-brand-tint: #faf5e6;
+  --color-text-dark: #17181c;
+  --color-text-muted: #6b6f76;
   --font-brand: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root,
 html[data-skin="1"] {
-  --brand: #1e6fd9;
-  --brand-dark: #1558b0;
-  --brand-deep: #0b2239;
-  --brand-tint: #e7f1fc;
-  --text-dark: #0f172a;
-  --text-muted: #64748b;
+  --brand: #d4a017;
+  --brand-dark: #a87c0a;
+  --brand-deep: #12141a;
+  --brand-tint: #faf5e6;
+  --text-dark: #17181c;
+  --text-muted: #6b6f76;
   --ui-radius-card: 1rem;
   --ui-radius-btn: 0.75rem;
   --ui-section-alt: #f8fafc;
@@ -134,10 +134,10 @@ img.blog-inline-img {
   position: relative;
   min-height: 420px;
   overflow: hidden;
-  border: 1px solid #dbe5f0;
+  border: 1px solid #e8e2cf;
   border-radius: 1.5rem;
-  background: #eef5fc;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  background: #faf7ec;
+  box-shadow: 0 18px 40px rgba(23, 24, 28, 0.12);
 }
 @media (min-width: 1024px) {
   .wg-local-map { min-height: 480px; }
@@ -147,12 +147,12 @@ img.blog-inline-img {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: #a5bfd9;
+  color: #cfc4a2;
   pointer-events: none;
 }
 .wg-map-contour {
   fill: none;
-  stroke: #c7d9eb;
+  stroke: #e2d9bd;
   stroke-width: 22;
   stroke-linecap: round;
   opacity: 0.45;
@@ -189,11 +189,11 @@ img.blog-inline-img {
   letter-spacing: 0.18em;
 }
 .wg-map-caption {
-  fill: #57728e;
+  fill: #6e6a55;
   font-size: 13px;
 }
 .wg-map-subcaption {
-  fill: #7e99b4;
+  fill: #97906f;
   font-size: 8px;
   letter-spacing: 0.1em;
 }
@@ -276,13 +276,13 @@ img.blog-inline-img {
 .wg-local-pin:focus-visible .wg-local-tag,
 .wg-local-pin.is-active .wg-local-tag {
   color: #ffffff;
-  background: var(--brand-dark);
-  border-color: var(--brand-dark);
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
 }
 .wg-local-pin:hover .wg-local-tag small,
 .wg-local-pin:focus-visible .wg-local-tag small,
 .wg-local-pin.is-active .wg-local-tag small {
-  color: #b9dcff;
+  color: #f0dfa3;
 }
 .wg-local-legend {
   position: absolute;
@@ -312,7 +312,7 @@ img.blog-inline-img {
 [data-loc-slug].is-map-active {
   border-color: var(--brand);
   background: var(--brand-tint);
-  box-shadow: 0 8px 18px rgba(30, 111, 217, 0.12);
+  box-shadow: 0 8px 18px rgba(212, 160, 23, 0.14);
 }
 @media (max-width: 640px) {
   .wg-local-map { min-height: 440px; }
