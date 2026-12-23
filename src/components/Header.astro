@@ -30,11 +30,11 @@ import '@/styles/globals.css';
                         <Icon name={cat.icon} class="w-4 h-4" />
                       </span>
                       {cat.name}
-                      <span class="ml-auto text-[11px] font-bold text-gray-400 bg-slate-100 rounded-full px-2 py-0.5">{services.filter((s) => s.category === cat.slug).length}</span>
+                      <span class="ml-auto text-[11px] font-bold text-gray-400 dark:text-gray-500 bg-slate-100 dark:bg-white/10 rounded-full px-2 py-0.5">{services.filter((s) => s.category === cat.slug).length}</span>
                     </a>
                     <div class="mt-0.5">
                       {services.filter((s) => s.category === cat.slug).map((s) => (
-                        <a href={`/diensten/${s.slug}`} class="flex items-center gap-2.5 pl-12 pr-3 py-1.5 rounded-xl text-[13px] font-medium text-gray-600 hover:bg-brand-tint/60 hover:text-brand-primary transition-colors">
+                        <a href={`/diensten/${s.slug}`} class="flex items-center gap-2.5 pl-12 pr-3 py-1.5 rounded-xl text-[13px] font-medium text-gray-600 dark:text-gray-300 hover:bg-brand-tint/60 hover:text-brand-primary transition-colors">
                           <Icon name={s.icon} class="w-3.5 h-3.5 text-brand-primary shrink-0" />
                           {s.name}
                         </a>
@@ -55,7 +55,7 @@ import '@/styles/globals.css';
           <div class="absolute left-0 top-full pt-2 z-50 hidden" data-dropdown-menu style="min-width: 320px;">
             <div class="bg-white dark:bg-[#0e1930] border border-gray-100 dark:border-white/10 rounded-2xl shadow-xl p-3 grid grid-cols-2 gap-1">
               {locations.map((l) => (
-                <a href={`/locaties/${l.slug}`} class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-tint hover:text-brand-primary transition-colors">
+                <a href={`/locaties/${l.slug}`} class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-brand-tint hover:text-brand-primary transition-colors">
                   <Icon name="mapPin" class="w-4 h-4 text-brand-primary shrink-0" />
                   {l.name}
                 </a>
@@ -87,10 +87,10 @@ import '@/styles/globals.css';
 
   <div class="hidden lg:hidden border-t border-gray-100 dark:border-white/10 bg-white dark:bg-[#0b1220] max-h-[80vh] overflow-y-auto shadow-xl" data-mobile-panel>
     <div class="px-4 py-4 space-y-1">
-      <a href="/" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-tint/40 transition-colors">Home</a>
+      <a href="/" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-brand-tint/40 transition-colors">Home</a>
 
       <div>
-        <button type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-tint/40 transition-colors" data-acc-trigger aria-expanded="false">
+        <button type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-brand-tint/40 transition-colors" data-acc-trigger aria-expanded="false">
           Diensten
           <Icon name="chevronDown" class="w-4 h-4 transition-transform" data-acc-icon />
         </button>
@@ -101,19 +101,19 @@ import '@/styles/globals.css';
           </a>
           {serviceCategories.map((cat) => (
             <div>
-              <button type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-brand-tint/40 transition-colors" data-acc-trigger aria-expanded="false">
+              <button type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-brand-tint/40 transition-colors" data-acc-trigger aria-expanded="false">
                 <span class="flex items-center gap-2.5 min-w-0">
                   <Icon name={cat.icon} class="w-4 h-4 text-brand-primary shrink-0" />
                   <span class="truncate">{cat.name}</span>
                 </span>
                 <span class="flex items-center gap-2 shrink-0">
-                  <span class="text-[11px] font-bold text-gray-400 bg-slate-100 rounded-full px-2 py-0.5">{services.filter((s) => s.category === cat.slug).length}</span>
+                  <span class="text-[11px] font-bold text-gray-400 dark:text-gray-500 bg-slate-100 dark:bg-white/10 rounded-full px-2 py-0.5">{services.filter((s) => s.category === cat.slug).length}</span>
                   <Icon name="chevronDown" class="w-4 h-4 transition-transform" data-acc-icon />
                 </span>
               </button>
               <div class="hidden pl-4" data-acc-panel>
                 {services.filter((s) => s.category === cat.slug).map((s) => (
-                  <a href={`/diensten/${s.slug}`} class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[13px] text-gray-600 hover:bg-brand-tint/60 hover:text-brand-primary transition-colors">
+                  <a href={`/diensten/${s.slug}`} class="flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[13px] text-gray-600 dark:text-gray-300 hover:bg-brand-tint/60 hover:text-brand-primary transition-colors">
                     <Icon name={s.icon} class="w-3.5 h-3.5 text-brand-primary shrink-0" />
                     {s.name}
                   </a>
@@ -125,14 +125,14 @@ import '@/styles/globals.css';
       </div>
 
       <div>
-        <button type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-tint/40 transition-colors" data-acc-trigger aria-expanded="false">
+        <button type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-brand-tint/40 transition-colors" data-acc-trigger aria-expanded="false">
           Werkgebied
           <Icon name="chevronDown" class="w-4 h-4 transition-transform" data-acc-icon />
         </button>
         <div class="hidden pl-3 pb-2" data-acc-panel>
           <div class="grid grid-cols-2 gap-1">
             {locations.map((l) => (
-              <a href={`/locaties/${l.slug}`} class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-brand-tint/60 hover:text-brand-primary transition-colors">
+              <a href={`/locaties/${l.slug}`} class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-brand-tint/60 hover:text-brand-primary transition-colors">
                 <Icon name="mapPin" class="w-4 h-4 text-brand-primary shrink-0" />
                 {l.name}
               </a>
@@ -141,8 +141,8 @@ import '@/styles/globals.css';
         </div>
       </div>
 
-      <a href="/blog" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-tint/40 transition-colors">Blog</a>
-      <a href="/contact" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-brand-tint/40 transition-colors">Contact</a>
+      <a href="/blog" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-brand-tint/40 transition-colors">Blog</a>
+      <a href="/contact" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-brand-tint/40 transition-colors">Contact</a>
 
       <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="w-full mt-2 bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
         <Icon name="phone" class="w-4 h-4" />

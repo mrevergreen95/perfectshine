@@ -29,9 +29,11 @@ const mapMinLat = Math.min(...mapLatitudes);
 const mapMaxLat = Math.max(...mapLatitudes);
 const mapMinLng = Math.min(...mapLongitudes);
 const mapMaxLng = Math.max(...mapLongitudes);
+const latOrder = [...locations].sort((a, b) => b.lat - a.lat);
+const yBySlug = new Map(latOrder.map((l, i) => [l.slug, 12 + (i / (latOrder.length - 1)) * 76]));
 const mapPosition = (loc: typeof locations[number]) => {
   const x = 12 + ((loc.lng - mapMinLng) / (mapMaxLng - mapMinLng)) * 76;
-  const y = 12 + ((mapMaxLat - loc.lat) / (mapMaxLat - mapMinLat)) * 76;
+  const y = yBySlug.get(loc.slug) ?? 50;
   return `left: ${x.toFixed(2)}%; top: ${y.toFixed(2)}%;`;
 };
 
@@ -110,7 +112,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
               </span>
               <div class="min-w-0">
                 <p class="font-extrabold text-white text-base mb-1">{u.title}</p>
-                <p class="text-sm text-gray-400 leading-snug">{u.subtext}</p>
+                <p class="text-sm text-gray-400 dark:text-gray-400 leading-snug">{u.subtext}</p>
               </div>
             </div>
           ))}
@@ -127,8 +129,8 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Onze expertises
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Onze <span class="text-brand-primary">specialisaties</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Zes vakgebieden waarin uw auto er na onze behandeling weer als nieuw uitziet — van diepe krassen tot een vlekkeloos interieur.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark dark:text-gray-100">Onze <span class="text-brand-primary">specialisaties</span></h2>
+        <p class="text-gray-500 dark:text-gray-300 text-lg max-w-2xl mx-auto">Zes vakgebieden waarin uw auto er na onze behandeling weer als nieuw uitziet — van diepe krassen tot een vlekkeloos interieur.</p>
       </div>
       <div class="flex flex-wrap justify-center gap-8">
         {specializations.map((spec) => (
@@ -138,8 +140,8 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
               <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <h3 class="font-extrabold text-xl mb-2.5 text-text-dark group-hover:text-brand-primary transition-colors">{spec.name}</h3>
-              <p class="text-gray-500 text-sm leading-relaxed flex-1">{spec.desc}</p>
+              <h3 class="font-extrabold text-xl mb-2.5 text-text-dark dark:text-gray-100 group-hover:text-brand-primary transition-colors">{spec.name}</h3>
+              <p class="text-gray-500 dark:text-gray-300 text-sm leading-relaxed flex-1">{spec.desc}</p>
               <span class="mt-5 pt-4 border-t border-gray-100 inline-flex items-center gap-2 font-bold text-sm text-brand-primary">
                 Meer informatie
                 <Icon name="arrowRight" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -159,8 +161,8 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Alle diensten
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Alles voor de <span class="text-brand-primary">verzorging</span> van uw auto</h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van exterieur tot interieur: elke behandeling wordt met producten van topkwaliteit uitgevoerd. Klik op een categorie voor alle diensten.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark dark:text-gray-100">Alles voor de <span class="text-brand-primary">verzorging</span> van uw auto</h2>
+        <p class="text-gray-500 dark:text-gray-300 text-lg max-w-2xl mx-auto">Van exterieur tot interieur: elke behandeling wordt met producten van topkwaliteit uitgevoerd. Klik op een categorie voor alle diensten.</p>
       </div>
       <div id="diensten-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
         {serviceCategories.map((cat, idx) => (
@@ -172,7 +174,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           >
             <Icon name={cat.icon} class="w-4 h-4" />
             {cat.name}
-            <span class="text-[11px] px-2 py-0.5 rounded-full transition-colors bg-slate-100 text-gray-500 group-aria-pressed:bg-white/15 group-aria-pressed:text-white">{services.filter((s) => s.category === cat.slug).length}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full transition-colors bg-slate-100 dark:bg-white/10 text-gray-500 dark:text-gray-300 group-aria-pressed:bg-white/15 group-aria-pressed:text-white">{services.filter((s) => s.category === cat.slug).length}</span>
           </button>
         ))}
         <button
@@ -182,7 +184,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           class="diensten-pill group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 bg-white dark:bg-[#12203a] text-gray-600 dark:text-gray-300 border-slate-200 dark:border-white/10 hover:border-brand-primary hover:text-brand-primary dark:hover:text-[#7fb0e8] aria-pressed:bg-brand-dark aria-pressed:text-white aria-pressed:border-brand-dark aria-pressed:shadow-md"
         >
           Alle diensten
-          <span class="text-[11px] px-2 py-0.5 rounded-full transition-colors bg-slate-100 text-gray-500 group-aria-pressed:bg-white/15 group-aria-pressed:text-white">{services.length}</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full transition-colors bg-slate-100 dark:bg-white/10 text-gray-500 dark:text-gray-300 group-aria-pressed:bg-white/15 group-aria-pressed:text-white">{services.length}</span>
         </button>
       </div>
 
@@ -198,10 +200,10 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
                 <Icon name={s.icon} class="w-5 h-5" />
               </span>
               <span class="flex-1 min-w-0">
-                <span class="block font-extrabold text-[15px] text-text-dark group-hover:text-brand-primary transition-colors leading-snug">{s.name}</span>
-                {s.shortDesc && <span class="block text-xs text-gray-500 mt-1 truncate">{s.shortDesc}</span>}
+                <span class="block font-extrabold text-[15px] text-text-dark dark:text-gray-100 group-hover:text-brand-primary transition-colors leading-snug">{s.name}</span>
+                {s.shortDesc && <span class="block text-xs text-gray-500 dark:text-gray-300 mt-1 truncate">{s.shortDesc}</span>}
               </span>
-              <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-brand-tint text-gray-400 group-hover:text-brand-primary flex items-center justify-center shrink-0 transition-all">
+              <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-brand-tint text-gray-400 dark:text-gray-400 group-hover:text-brand-primary flex items-center justify-center shrink-0 transition-all">
                 <Icon name="arrowRight" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </a>
@@ -219,8 +221,8 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Ons werkgebied
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Actief in <span class="text-brand-primary">{company.city}</span> en heel Zuid-Holland</h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van Den Haag tot Zoetermeer en van Delft tot Hoogvliet: onze detailers komen ook op locatie langs of u brengt uw auto naar onze studio.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark dark:text-gray-100">Actief in <span class="text-brand-primary">{company.city}</span> en heel Zuid-Holland</h2>
+        <p class="text-gray-500 dark:text-gray-300 text-lg max-w-2xl mx-auto">Van Den Haag tot Zoetermeer en van Delft tot Hoogvliet: onze detailers komen ook op locatie langs of u brengt uw auto naar onze studio.</p>
       </div>
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
         <div class="lg:col-span-5">
@@ -279,7 +281,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
         <div class="lg:col-span-7">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 content-start">
             {locations.map((loc) => (
-              <a href={`/locaties/${loc.slug}`} data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#f8fafc] dark:bg-[#0e1930] rounded-xl border border-gray-100 dark:border-white/10 hover:border-brand-primary hover:bg-brand-tint/50 dark:hover:bg-brand-tint/20 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark transition-all duration-200 no-underline">
+              <a href={`/locaties/${loc.slug}`} data-loc-slug={loc.slug} class="group flex items-center gap-2.5 p-3.5 bg-[#f8fafc] dark:bg-[#0e1930] rounded-xl border border-gray-100 dark:border-white/10 hover:border-brand-primary hover:bg-brand-tint/50 dark:hover:bg-brand-tint/20 hover:shadow-md hover:-translate-y-0.5 text-sm font-semibold text-text-dark dark:text-gray-100 transition-all duration-200 no-underline">
                 <span class="w-8 h-8 rounded-lg bg-white group-hover:bg-brand-primary text-brand-primary group-hover:text-white shadow-2xs flex items-center justify-center shrink-0 transition-colors">
                   <Icon name="mapPin" class="w-4 h-4" />
                 </span>
@@ -301,7 +303,7 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           Ons werk
         </span>
         <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-white">Resultaten die <span class="text-[#7fb0e8]">praten</span></h2>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Een blik op ons werk: diepe glans, spiegelende lak en interieurs die er weer als nieuw uitzien.</p>
+        <p class="text-gray-400 dark:text-gray-400 text-lg max-w-2xl mx-auto">Een blik op ons werk: diepe glans, spiegelende lak en interieurs die er weer als nieuw uitzien.</p>
       </div>
       <div class="relative overflow-hidden rounded-2xl" id="gallery-slider">
         <div class="flex gap-4 transition-transform duration-500 ease-in-out" id="gallery-track">
@@ -311,10 +313,10 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
             </div>
           ))}
         </div>
-        <button type="button" id="gallery-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-text-dark shadow-lg flex items-center justify-center z-10 transition-transform hover:scale-105" aria-label="Vorige afbeelding">
+        <button type="button" id="gallery-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-text-dark dark:text-gray-100 shadow-lg flex items-center justify-center z-10 transition-transform hover:scale-105" aria-label="Vorige afbeelding">
           <Icon name="chevronLeft" class="w-5 h-5" />
         </button>
-        <button type="button" id="gallery-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-text-dark shadow-lg flex items-center justify-center z-10 transition-transform hover:scale-105" aria-label="Volgende afbeelding">
+        <button type="button" id="gallery-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-text-dark dark:text-gray-100 shadow-lg flex items-center justify-center z-10 transition-transform hover:scale-105" aria-label="Volgende afbeelding">
           <Icon name="chevronRight" class="w-5 h-5" />
         </button>
         <div class="flex justify-center gap-2 mt-7" id="gallery-dots"></div>
@@ -330,8 +332,8 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Tips & advies
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Handige tips van onze <span class="text-brand-primary">specialisten</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies om uw lak en interieur in topconditie te houden — geschreven door de detailers die er elke dag mee werken.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark dark:text-gray-100">Handige tips van onze <span class="text-brand-primary">specialisten</span></h2>
+        <p class="text-gray-500 dark:text-gray-300 text-lg max-w-2xl mx-auto">Praktisch advies om uw lak en interieur in topconditie te houden — geschreven door de detailers die er elke dag mee werken.</p>
       </div>
       <div class="grid md:grid-cols-3 gap-8" id="home-blog-grid">
         {[
@@ -465,10 +467,10 @@ const description = 'Auto detailing in Nootdorp en heel Zuid-Holland. Lakcorrect
 
           <div class="p-6 flex-1 flex flex-col">
             <span class="inline-flex self-start items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 bg-brand-tint dark:bg-brand-tint/30 text-brand-primary-dark dark:text-[#7fb0e8]">${p.category}</span>
-            <h3 class="font-extrabold text-lg mb-2.5 text-text-dark group-hover:text-brand-primary transition-colors">${p.title}</h3>
-            <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">${p.description}</p>
+            <h3 class="font-extrabold text-lg mb-2.5 text-text-dark dark:text-gray-100 group-hover:text-brand-primary transition-colors">${p.title}</h3>
+            <p class="text-gray-500 dark:text-gray-300 dark:text-gray-400 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">${p.description}</p>
             <span class="flex items-center justify-between text-sm">
-              <span class="text-gray-400 font-medium">${fmt(p.pubDate)}</span>
+              <span class="text-gray-400 dark:text-gray-400 font-medium">${fmt(p.pubDate)}</span>
               <span class="font-bold text-brand-primary">Lees meer →</span>
             </span>
           </div>
